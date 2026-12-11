@@ -1,0 +1,34 @@
+.container { max-width: 720px }
+.meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; gap:12px; font-size:15px; color:var(--leaf) }
+.state { display:flex; align-items:center; gap:8px }
+.state::before { content:''; width:8px; height:8px; background:currentColor; border-radius:100% }
+.card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:7px 12px }
+.table { width:100%; border-collapse:collapse; text-align:left }
+.table th { text-transform:uppercase; font-size:12px; color:var(--leaf); padding:10px 6px }
+.table td { padding:13px 6px; border-bottom:1px solid var(--line); font-size:15px }
+.table tr:last-child td { border-bottom:0 }
+.table :is(th,td):last-child { text-align:right; font-weight:700 }
+.table :is(th,td):first-child { width:50px; color:var(--leaf); font-weight:700 }
+.mine { background:var(--sage); padding:12px; border-radius:12px; margin-top:16px; color:var(--forest); font-weight:700 }
+.caption { text-align:center; font-size:14px; margin-top:18px }
+.demo { font-size:14px; margin:0 0 16px }
+.switch { display:flex; margin-bottom:18px; gap:10px; flex-wrap:wrap }
+.switch button { border:1px solid var(--line); padding:9px 16px; border-radius:10px; min-height:44px; font-weight:700 }
+.switch button[aria-pressed=true] { background:var(--sage) }
+
+.player { display:flex; align-items:center; gap:9px; min-width:0 }
+.avatar,.place { display:inline-grid; place-items:center; flex:none; border-radius:11px; font-size:17px }
+.avatar { width:35px; height:35px; background:#e9efdf; line-height:1 }
+.place { min-width:29px; height:30px; padding:0 4px; font-size:14px; color:var(--forest) }
+tr[data-place="1"] .place { background:#f7d880 }
+tr[data-place="2"] .place { background:#e3e9e9 }
+tr[data-place="3"] .place { background:#f4dfca }
+.table tbody tr { position:relative }
+.table tbody tr:hover { background:#edf2e6 }
+@keyframes rowArrival { from {opacity:0; transform:translateX(-10px)} to {opacity:1; transform:none} }
+@media(prefers-reduced-motion:no-preference) {
+  .table tbody tr { animation:rowArrival .42s min(calc(var(--row-order) * 32ms), .19s) both }
+  .avatar { transition:transform .28s cubic-bezier(.16,1,.3,1) }
+  tr:hover .avatar { transform:rotate(-8deg) scale(1.12) }
+}
+@media(max-width:380px) { .avatar { width:29px; height:29px; font-size:16px } .player { gap:6px } }

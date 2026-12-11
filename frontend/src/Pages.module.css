@@ -1,0 +1,36 @@
+.rule { margin-top: 34px }
+.form { margin-top: 42px }
+.form label { display: grid; gap: 9px; font-size: 14px; font-weight: 700; margin-bottom: 32px }
+.form input, .form textarea { min-width: 0; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line); background: var(--white); font-size: 16px; font-weight: 400 }
+.form textarea { resize: vertical; min-height: 180px }
+.form :is(input,textarea)::placeholder { color: var(--muted) }
+.form p { text-align: center; font-size: 15px; margin-top: 14px }
+.about { margin:clamp(28px,6vw,78px) auto }
+.cover { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,72px); align-items:center }
+.intro p + p { margin-top:14px }
+.intro p { max-width:64ch }
+.cover .eyebrow { margin-bottom:8px }
+.photo, .photoPlaceholder { display:block; width:100%; aspect-ratio:16/10; border-radius:20px; object-fit:cover }
+.photoPlaceholder { display:grid; place-content:center; justify-items:center; gap:12px;
+  color:var(--leaf); background:var(--sage); border:1px dashed #91a892; font-weight:700; font-size:15px }
+.aboutDetails { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:clamp(32px,5vw,64px) 0 }
+.aboutDetails article { background:var(--white); border:1px solid var(--line); border-radius:20px; overflow:hidden }
+.aboutDetails article > div:last-child { padding:clamp(19px,3vw,34px) }
+.aboutDetails :is(.photo,.photoPlaceholder) { aspect-ratio:2.1; border-radius:0 }
+.aboutDetails h2 { display:flex; gap:12px; align-items:center }
+.aboutDetails p { font-size:17px }
+.message { background:var(--forest); color:var(--white); border-radius:20px; padding:clamp(24px,5vw,65px); text-align:center }
+.message blockquote { font:700 clamp(29px,4vw,48px)/1.15 var(--heading); margin:0 auto 24px; max-width:26ch }
+.actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center }
+.actions a { width:auto; padding-inline:20px; margin:0 }
+.actions :global(.primary) { color:var(--forest); background:var(--white) }
+.actions :global(.primary):hover { color:var(--forest); background:var(--sage) }
+.actions :global(.textLink) { color:var(--white) }
+@media(max-width:800px) {
+  .cover,.aboutDetails { grid-template-columns:1fr }
+  .aboutDetails p { font-size:15px }
+  .rule h2 { font-size:26px }
+}
+
+.form select { min-width:0; min-height:49px; padding:10px 16px; border:1px solid var(--line);
+  border-radius:13px; background:var(--white); font-size:16px }

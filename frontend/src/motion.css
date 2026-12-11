@@ -1,0 +1,34 @@
+@keyframes gnf-arrive {
+  from { opacity:0; transform:translateY(16px) }
+  to { opacity:1; transform:none }
+}
+@keyframes gnf-picture {
+  from { opacity:.25; transform:scale(.975) }
+  to { opacity:1; transform:none }
+}
+@keyframes gnf-prize-light {
+  0% { opacity:0; transform:translateX(-90%) skewX(-16deg) }
+  30% { opacity:1 }
+  100% { opacity:0; transform:translateX(90%) skewX(-16deg) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-intro="quiz"] .art { animation:gnf-picture .72s cubic-bezier(.16,1,.3,1) both }
+  [data-intro="quiz"] > div, [data-intro="about"] > div:first-child {
+    animation:gnf-arrive .64s cubic-bezier(.16,1,.3,1) both
+  }
+  [data-intro="about"] > :nth-child(2) { animation:gnf-picture .72s .1s cubic-bezier(.16,1,.3,1) both }
+  [data-reveal="ready"] {
+    opacity:0; transform:translateY(21px);
+    transition:opacity .55s ease, transform .65s cubic-bezier(.16,1,.3,1);
+  }
+  [data-reveal="shown"], [data-reveal="ready"]:focus-within { opacity:1; transform:none }
+  .primary { transition:background .22s ease, box-shadow .22s ease, transform .22s ease }
+  .primary:hover:not(:disabled) { box-shadow:0 10px 20px #123f2b2c; transform:translateY(-2px) }
+  .primary:active:not(:disabled) { transform:translateY(0) }
+  [data-score-reveal] { position:relative; isolation:isolate; overflow:hidden; animation:gnf-arrive .58s cubic-bezier(.16,1,.3,1) both }
+  [data-score-reveal]::after {
+    content:''; pointer-events:none; position:absolute; inset:0; opacity:0; z-index:-1;
+    background:linear-gradient(90deg,transparent 28%,#f1c76660 50%,transparent 72%);
+    animation:gnf-prize-light 1.1s .18s ease-out both;
+  }
+}

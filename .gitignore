@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+backend/data/*.csv
+!backend/data/GNF_Test_Questions.csv
+*.md

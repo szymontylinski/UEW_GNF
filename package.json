@@ -1,0 +1,50 @@
+{
+  "name": "give-nature-a-future",
+  "version": "0.4.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --env-file=.env --watch --import tsx backend/src/server.ts",
+    "dev:web": "vite frontend",
+    "db:migrate": "node --env-file=.env --import tsx backend/scripts/migrate.ts",
+    "db:import": "node --env-file=.env --import tsx backend/scripts/import.ts",
+    "db:demo": "npm run db:setup && node --env-file=.env --import tsx backend/scripts/demo.ts",
+    "db:setup": "npm run db:migrate && npm run db:import -- test backend/data/GNF_Test_Questions.csv --commit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build frontend && tsc -p backend/tsconfig.json",
+    "start": "node --env-file-if-exists=.env backend/dist/server.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.5",
+    "csv-parse": "^7.0.3",
+    "express": "^5.1.0",
+    "i18next": "^27.2.11",
+    "lucide-react": "^0.540.0",
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-i18next": "^16.6.6",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.17.0",
+    "@types/pg": "^8.15.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "tsx": "^4.20.4",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.3"
+  }
+}
